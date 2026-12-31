@@ -1,0 +1,9 @@
+{
+  "Model": "YOLO26s by Ultralytics, without extra training",
+  "Learned from": "COCO, 118,287 public photos",
+  "Licence": "AGPL-3.0",
+  "Picture size": "640 x 384",
+  "Made with": "ultralytics 8.4.267",
+  "Made on": "2026-12-30",
+  "Test": "found 51.6% of 2310 marked vehicles in 600 photos (COCO val2017), and 91.4% of its answers were right"
+}

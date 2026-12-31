@@ -1,0 +1,6 @@
+{
+  "title": "Motorway in Norway",
+  "video": "motorway.mp4",
+  "setup": {"line": [[43, 50], [72, 100]], "road": [], "allowed": "both"},
+  "source": "E18-Lysaker (02).ogv from Wikimedia Commons, public domain, made smaller"
+}
