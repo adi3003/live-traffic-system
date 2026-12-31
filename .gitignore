@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+*.pyc
+# Your own cameras with their passwords, the event store and the pictures of alerts
+data/
+# The files in weights/ belong in the repository. These are only steps on the way to them.
+*.pt
+*_openvino_model/
+kaggle_output/
+*.zip
+.DS_Store

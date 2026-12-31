@@ -1,0 +1,5 @@
+# Only for tools/export_model.py, which makes the model files in the folder weights. This brings PyTorch (2 GB or more).
+ultralytics>=8.4.260,<9
+onnx>=1.16
+openvino>=2024.6
+nncf>=2.14
