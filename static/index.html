@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live traffic system</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Live traffic system</h1>
+  <p class="soft">Counts vehicles and reports traffic jams, stopped vehicles and wrong-way drivers, on a normal computer without a graphics card.</p>
+  <p class="status" id="status" role="status"></p>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main>
+  <section id="live">
+    <p class="warning" id="live-problem" hidden></p>
+    <div class="card" id="no-cameras" hidden><h2>No camera yet</h2><p>Add your own camera in the tab Cameras, or try a sample. A sample is a video that plays again and again.</p><div class="row" id="samples"></div></div>
+    <div class="live" id="live-cameras"></div>
+    <p class="soft" id="live-model"></p>
+    <div class="card" id="live-alerts" hidden><h2>Last alerts</h2><div id="live-alerts-table"></div></div>
+  </section>
+  <section id="history" hidden>
+    <div class="stack wide">
+      <div class="card"><h2>Vehicles over time</h2>
+        <div class="row"><label class="field">Camera <select id="history-camera"></select></label><label class="field">From <input type="date" id="history-start"></label><label class="field">To <input type="date" id="history-end"></label><a class="button quiet" id="history-csv" download>Download as CSV</a></div>
+        <p></p><div id="history-totals"></div><div id="history-chart"></div>
+      </div>
+      <div class="grid" style="padding-bottom:0">
+        <div class="card"><h2>Kinds of vehicles</h2><div id="history-types"></div></div>
+        <div class="card"><h2>Was the camera watched?</h2><p class="soft">Hours without a number were not watched, for example because the computer was off. That is not the same as an empty road.</p><div id="history-watched"></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="alerts" hidden>
+    <div class="card wide"><h2>Alerts</h2>
+      <div class="row"><label class="field">Show <select id="alert-state"><option value="">all</option><option value="new">new</option><option value="confirmed">confirmed</option><option value="false alarm">false alarms</option></select></label>
+      <label class="field">Kind <select id="alert-kind"><option value="">all</option></select></label>
+      <a class="button quiet" href="/api/alerts.csv" download>Download as CSV</a></div>
+      <p class="soft" id="alert-count"></p><div class="events" id="alert-list"></div>
+    </div>
+  </section>
+  <section id="cameras" hidden>
+    <div class="stack wide">
+      <div class="card"><h2>Cameras</h2><div id="camera-list"></div><div class="row"><button type="button" id="new-camera">Add a camera</button><span class="row" id="more-samples" style="margin:0"></span></div></div>
+      <div class="card" id="camera-form" hidden><h2 id="camera-title"></h2>
+        <div class="fields"><label class="field">Name <input type="text" id="camera-name" maxlength="40"></label>
+        <label class="field">Address <input type="text" id="camera-address" placeholder="rtsp://user:password@192.168.1.20/stream" autocomplete="off" spellcheck="false"></label></div>
+        <p class="soft">rtsp:// or http:// for a camera in your network, 0 for the camera of this computer. The password is saved on this computer, but it is never shown again.</p>
+        <div id="camera-drawing" hidden>
+          <div class="row" id="shapes"></div><p class="status" id="hint"></p>
+          <canvas class="board" id="board"></canvas>
+          <div class="row"><label class="field">Allowed direction <select id="camera-allowed"><option>both</option><option>A to B</option><option>B to A</option></select></label></div>
+        </div>
+        <div class="row"><button type="button" id="save-camera">Save</button><button type="button" class="quiet" id="cancel-camera">Cancel</button></div>
+      </div>
+    </div>
+  </section>
+  <section id="settings" hidden></section>
+  <section id="speed" hidden>
+    <div class="card wide"><h2>How fast is this computer?</h2>
+      <p>Every model runs with every engine that is installed. The test takes less than a minute. The cameras wait during the test.</p>
+      <div class="row"><button type="button" id="run-speed">Start the test</button></div>
+      <p></p><div id="speed-result"></div><div id="speed-model"></div>
+    </div>
+  </section>
+</main>
+<script src="/static/ui.js"></script>
+<script src="/static/charts.js"></script>
+<script src="/static/live.js"></script>
+<script src="/static/history.js"></script>
+<script src="/static/alerts.js"></script>
+<script src="/static/cameras.js"></script>
+<script src="/static/settings.js"></script>
+<script src="/static/start.js"></script>
+</body>
+</html>
